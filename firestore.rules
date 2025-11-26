@@ -1,0 +1,155 @@
+/**
+ * Core Philosophy: This ruleset enforces a strict user-ownership model for private data
+ * while allowing public, read-only access to catalog data like products and categories.
+ * The primary goal is to ensure a user can only access and manage their own information,
+ * such as their profile, shopping cart, and wishlist.
+ *
+ * Data Structure: The data is organized into two main parts:
+ * 1. User-specific data is nested under `/users/{userId}`, leveraging Firestore's
+ *    hierarchical structure to create a clear and secure boundary for each user's
+ *    personal information (e.g., `/users/{userId}/shoppingCartItems`).
+ * 2. Publicly accessible catalog data, such as `/products` and `/categories`,
+ *    is stored in top-level collections for easy, unauthenticated browsing.
+ *
+ * Key Security Decisions:
+ * - User Isolation: A user can only interact with documents within their own
+ *   `/users/{userId}` data tree. All access is gated by their authentication UID.
+ * - No User Listing: To protect user privacy and prevent enumeration attacks, listing
+ *   the entire `/users` collection is explicitly forbidden.
+ * - Public Catalog, Locked Writes: Products and categories are publicly readable by anyone,
+ *   including anonymous users, to support a seamless browsing experience. However, all
+ *   write operations (create, update, delete) to these collections are disabled at the
+ *   rules level, assuming they will be managed by a trusted backend service or admin SDK.
+ * - Default Secure: The default posture is to deny all access unless explicitly granted.
+ *   This ensures that no data is left unintentionally exposed.
+ *
+ * Denormalization for Authorization: The structure inherently uses path-based
+ * authorization. By placing a user's shopping cart at `/users/{userId}/shoppingCartItems`,
+ * the `userId` is available directly in the path, eliminating the need for extra database
+ * reads (`get()` calls) to check for ownership. This makes the rules simpler, faster, and
+ * more secure.
+ *
+ * Structural Segregation: The design separates private user data (e.g., wishlists)
+ * into user-specific subcollections and public data (e.g., products) into top-level
+ * collections. This is a robust pattern that prevents accidental data leakage and simplifies
+ * securing list operations.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ------------------------------------------------------------------------
+    // Helper Functions
+    // ------------------------------------------------------------------------
+
+    /**
+     * Checks if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Checks if the currently authenticated user's UID matches the given userId.
+     * This is the fundamental check for user-owned documents.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Checks for ownership on an existing document. Used for update and delete
+     * operations to prevent acting on non-existent data.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    // ------------------------------------------------------------------------
+    // User Data Rules
+    // ------------------------------------------------------------------------
+
+    /**
+     * @description Manages user profile documents.
+     * @path /users/{userId}
+     * @allow A new user creating their own profile document (e.g., auth.uid 'user123' creating '/users/user123').
+     * @allow An existing user reading or updating their own profile.
+     * @deny Any user trying to list all users in the collection.
+     * @deny A user ('user123') trying to read or write to another user's profile ('user456').
+     * @principle Restricts access to a user's own data tree and prevents user enumeration for privacy.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages items in a user's personal shopping cart.
+     * @path /users/{userId}/shoppingCartItems/{shoppingCartItemId}
+     * @allow A user ('user123') creating, reading, updating, or deleting an item in their own cart (`/users/user123/...`).
+     * @deny A user ('user123') attempting to access another user's cart (`/users/user456/...`).
+     * @deny An unauthenticated user attempting any operation.
+     * @principle Enforces strict path-based ownership for a user's private subcollection.
+     */
+    match /users/{userId}/shoppingCartItems/{shoppingCartItemId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isOwner(userId) && resource != null && request.resource.data.userId == resource.data.userId;
+      allow delete: if isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Manages items in a user's personal wishlist.
+     * @path /users/{userId}/wishlistItems/{wishlistItemId}
+     * @allow A user ('user123') creating, reading, updating, or deleting an item in their own wishlist (`/users/user123/...`).
+     * @deny A user ('user123') attempting to access another user's wishlist (`/users/user456/...`).
+     * @deny An unauthenticated user attempting any operation.
+     * @principle Enforces strict path-based ownership for a user's private subcollection.
+     */
+    match /users/{userId}/wishlistItems/{wishlistItemId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isOwner(userId) && resource != null && request.resource.data.userId == resource.data.userId;
+      allow delete: if isOwner(userId) && resource != null;
+    }
+
+    // ------------------------------------------------------------------------
+    // Public Catalog Rules
+    // ------------------------------------------------------------------------
+
+    /**
+     * @description Manages product category information. This data is public for all to read.
+     * @path /categories/{categoryId}
+     * @allow Any user, including anonymous ones, reading or listing categories.
+     * @deny Any client attempting to create, update, or delete a category.
+     * @principle Provides public read access for catalog data while centralizing writes to a trusted backend.
+     */
+    match /categories/{categoryId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Manages product information. This data is public for all to read.
+     * @path /products/{productId}
+     * @allow Any user, including anonymous ones, reading or listing products.
+     * @deny Any client attempting to create, update, or delete a product.
+     * @principle Provides public read access for catalog data while centralizing writes to a trusted backend.
+     */
+    match /products/{productId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

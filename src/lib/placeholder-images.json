@@ -1,0 +1,94 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "Un marché animé avec des étals remplis de marchandises diverses.",
+      "imageUrl": "https://images.unsplash.com/photo-1528698827598-c5b5ebe06a33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYXJrZXQlMjBzdGFsbHxlbnwwfHx8fDE3NjQwODIwMzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "market stall"
+    },
+    {
+      "id": "hero-2",
+      "description": "Une étagère de magasin de détail remplie de boîtes colorées.",
+      "imageUrl": "https://images.unsplash.com/photo-1556911220-bff31c812dba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaG9wcGluZ3xlbnwwfHx8fDE3NjQxMDMwMTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shopping"
+    },
+    {
+      "id": "hero-3",
+      "description": "Une personne tenant des sacs de courses dans un centre commercial moderne.",
+      "imageUrl": "https://images.unsplash.com/photo-1599490333339-9b7527c8d2a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzaG9wcGluZ3xlbnwwfHx8fDE3NjQxMDMwMTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shopping bags"
+    },
+    {
+      "id": "chair-1",
+      "description": "Une chaise de designer élégante dans un salon moderne.",
+      "imageUrl": "https://images.unsplash.com/photo-1592078615290-033ee584e267?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaGFpcnxlbnwwfHx8fDE3NjQwODIwMzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chair"
+    },
+    {
+      "id": "tshirt-1",
+      "description": "Un t-shirt blanc uni suspendu à un cintre.",
+      "imageUrl": "https://images.unsplash.com/photo-1620799140408-edc6d5f94206?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0LXNoaXJ0fGVufDB8fHx8MTc2NDA4MjA4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "t-shirt"
+    },
+    {
+      "id": "watering-can-1",
+      "description": "Un arrosoir en métal à côté d'une plante en pot.",
+      "imageUrl": "https://images.unsplash.com/photo-1619472304901-7e635f47a6d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3YXRlcmluZyUyMGNhbnxlbnwwfHx8fDE3NjQwODIxMjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "watering can"
+    },
+    {
+      "id": "puzzle-1",
+      "description": "Pièces de puzzle en bois colorées représentant des animaux.",
+      "imageUrl": "https://images.unsplash.com/photo-1596495577883-d25091a2e379?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b29kZW4lMjBwdXp6bGV8ZW58MHx8fHwxNzY0MDgyMTU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wooden puzzle"
+    },
+    {
+      "id": "lamp-1",
+      "description": "Une lampe de bureau moderne sur un bureau en bois.",
+      "imageUrl": "https://images.unsplash.com/photo-1543464276-f36d4d1a8a2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkZXNrJTIwbGFtcHxlbnwwfHx8fDE3NjQwODIxODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "desk lamp"
+    },
+    {
+      "id": "backpack-1",
+      "description": "Un sac à dos gris élégant posé sur le sol.",
+      "imageUrl": "https://images.unsplash.com/photo-1577983120159-33fee84a9292?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYWNrcGFja3xlbnwwfHx8fDE3NjQwODIyMTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "backpack"
+    },
+    {
+      "id": "gardening-kit-1",
+      "description": "Outils de jardinage disposés sur une table en bois.",
+      "imageUrl": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnYXJkZW5pbmclMjB0b29sc3xlbnwwfHx8fDE3NjQwODIyNDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gardening tools"
+    },
+    {
+      "id": "building-blocks-1",
+      "description": "Un enfant jouant avec des blocs de construction colorés.",
+      "imageUrl": "https://images.unsplash.com/photo-1550133734-673b5b128543?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidWlsZGluZyUyMGJsb2Nrc3xlbnwwfHx8fDE3NjQwODIyNjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "building blocks"
+    },
+    {
+      "id": "category-home",
+      "description": "Un salon confortable et bien décoré.",
+      "imageUrl": "https://images.unsplash.com/photo-1618220179428-22790b461013?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsaXZpbmclMjByb29tfGVufDB8fHx8MTc2NDA4MjMwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "living room"
+    },
+    {
+      "id": "category-fashion",
+      "description": "Vêtements suspendus sur un portant dans une boutique.",
+      "imageUrl": "https://images.unsplash.com/photo-1445205170230-053b83016050?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmYXNoaW9ufGVufDB8fHx8MTc2NDA4MjMzM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fashion"
+    },
+    {
+      "id": "category-garden",
+      "description": "Un jardin luxuriant avec des fleurs et des plantes variées.",
+      "imageUrl": "https://images.unsplash.com/photo-1558293836-0c51b7c1a8fb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnYXJkZW58ZW58MHx8fHwxNzY0MDgyMzYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "garden"
+    },
+    {
+      "id": "category-toys",
+      "description": "Une étagère remplie de divers jouets et jeux colorés.",
+      "imageUrl": "https://images.unsplash.com/photo-1596431788739-b9d92136e2c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0b3lzfGVufDB8fHx8MTc2NDA4MjM4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "toys"
+    }
+  ]
+}
